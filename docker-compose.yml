@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: debugmind
+      POSTGRES_PASSWORD: debugmind_dev   # local development only
+      POSTGRES_DB: debugmind
+    ports:
+      - "127.0.0.1:5433:5432"            # reachable only from your machine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U debugmind"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

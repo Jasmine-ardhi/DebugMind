@@ -1,0 +1,20 @@
+[
+  {"id": "INC-001", "file": "shop/config.py", "function": "<module>",
+   "old": "\"tax_percent\"", "new": "\"tax_rate\"",
+   "cause": "Setting name in config does not match the name pricing reads"},
+  {"id": "INC-002", "file": "shop/config.py", "function": "<module>",
+   "old": "18}", "new": "\"18\"}",
+   "cause": "Tax percentage is stored as text instead of a number"},
+  {"id": "INC-003", "file": "shop/store.py", "function": "__init__",
+   "old": "list[Order] = []", "new": "list[Order] = None",
+   "cause": "Order list starts as None instead of an empty list"},
+  {"id": "INC-004", "file": "shop/orders.py", "function": "place_order",
+   "old": "if product is None:\n            raise ValueError(\"unknown product\")\n        if", "new": "if",
+   "cause": "Missing check for a product that does not exist"},
+  {"id": "INC-005", "file": "shop/orders.py", "function": "latest_order",
+   "old": "orders[-1] if orders else None", "new": "orders[-1]",
+   "cause": "Empty order list is not handled"},
+  {"id": "INC-006", "file": "shop/pricing.py", "function": "<module>",
+   "old": "def order_total(", "new": "def calculate_total(",
+   "cause": "Function was renamed but its importer was not updated"}
+]

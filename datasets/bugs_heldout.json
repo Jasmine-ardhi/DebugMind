@@ -1,0 +1,20 @@
+[
+  {"id": "INC-007", "file": "shop/store.py", "function": "get_product",
+   "old": "return self.products.get(product_id)", "new": "return self.products[product_id]",
+   "cause": "Lookup raises for a missing product instead of returning None"},
+  {"id": "INC-008", "file": "shop/store.py", "function": "get_product",
+   "old": "return self.products.get(product_id)", "new": "self.products.get(product_id)",
+   "cause": "Missing return makes every product look unknown"},
+  {"id": "INC-009", "file": "shop/models.py", "function": "<module>",
+   "old": "stock: int", "new": "quantity: int",
+   "cause": "Product field was renamed but its users were not updated"},
+  {"id": "INC-010", "file": "shop/pricing.py", "function": "<module>",
+   "old": "from shop.config import", "new": "from shop.settings import",
+   "cause": "Import points to a module that does not exist"},
+  {"id": "INC-011", "file": "shop/orders.py", "function": "place_order",
+   "old": "order_total(store, items))", "new": "order_total(items))",
+   "cause": "Function is called without the store argument"},
+  {"id": "INC-012", "file": "shop/pricing.py", "function": "<module>",
+   "old": "from shop.config import SETTINGS\n", "new": "",
+   "cause": "SETTINGS is used without being imported"}
+]
